@@ -1,0 +1,2246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lax With Ry — From First Email to Commitment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #2A8C8C;
+    --teal-light: #3AAFAF;
+    --teal-pale: #E8F5F5;
+    --navy: #1A2B4A;
+    --navy-mid: #2C3E5E;
+    --blush: #F2C4CE;
+    --blush-light: #FAF0F2;
+    --gold: #C9A84C;
+    --gold-light: #F0DFA0;
+    --white: #FFFFFF;
+    --off-white: #F8F6F2;
+    --text: #1A2B4A;
+    --text-mid: #4A5568;
+    --text-light: #718096;
+    --border: #E2E8F0;
+    --shadow: 0 4px 24px rgba(26,43,74,0.08);
+    --shadow-lg: 0 12px 48px rgba(26,43,74,0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .display { font-family: 'DM Serif Display', serif; }
+  .serif { font-family: 'Cormorant Garamond', serif; }
+
+  h1, h2, h3, h4 { font-family: 'DM Serif Display', serif; line-height: 1.2; }
+  h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+  h3 { font-size: clamp(1.3rem, 2.5vw, 1.7rem); }
+
+  p { font-size: 1rem; line-height: 1.75; }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+  .section { padding: 80px 0; }
+  .section-sm { padding: 48px 0; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  nav.scrolled { box-shadow: var(--shadow); }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px; padding: 0 20px; max-width: 1140px; margin: 0 auto;
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem; color: var(--navy); text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-logo span { color: var(--teal); }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-links a {
+    text-decoration: none; color: var(--text-mid);
+    font-size: 0.9rem; font-weight: 500; letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-cta { display: flex; gap: 10px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 10px 22px; border-radius: 50px; font-size: 0.9rem;
+    font-weight: 600; cursor: pointer; text-decoration: none;
+    transition: all 0.25s; border: none; font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.01em;
+  }
+  .btn-outline {
+    background: transparent; color: var(--navy);
+    border: 1.5px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+  .btn-primary {
+    background: var(--teal); color: white;
+    box-shadow: 0 2px 12px rgba(42,140,140,0.3);
+  }
+  .btn-primary:hover { background: var(--teal-light); transform: translateY(-1px); box-shadow: 0 4px 20px rgba(42,140,140,0.4); }
+  .btn-gold {
+    background: var(--gold); color: white;
+    box-shadow: 0 2px 12px rgba(201,168,76,0.3);
+  }
+  .btn-gold:hover { background: #B8963E; transform: translateY(-1px); }
+  .btn-lg { padding: 14px 34px; font-size: 1rem; }
+  .btn-xl { padding: 17px 42px; font-size: 1.05rem; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 22px; height: 2px; background: var(--navy); border-radius: 2px; transition: all 0.3s; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--navy) 0%, #2A4A6E 50%, var(--teal) 100%);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding-top: 64px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-waves {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 120px;
+  }
+  .hero-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+    position: relative; z-index: 2; width: 100%;
+    max-width: 1140px; margin: 0 auto; padding: 60px 20px;
+  }
+  .hero-text { color: white; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+    padding: 6px 14px; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold-light); margin-bottom: 20px;
+  }
+  .hero-text h1 { color: white; margin-bottom: 16px; }
+  .hero-text h1 em { color: var(--blush); font-style: italic; }
+  .hero-sub {
+    font-size: 1.1rem; color: rgba(255,255,255,0.8);
+    margin-bottom: 36px; max-width: 480px;
+  }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-img {
+    position: relative; display: flex; align-items: center; justify-content: center;
+  }
+  .hero-photo-frame {
+    width: 100%; max-width: 440px;
+    border-radius: 24px; overflow: hidden;
+    border: 3px solid rgba(255,255,255,0.2);
+    box-shadow: 0 32px 80px rgba(0,0,0,0.3);
+    background: linear-gradient(160deg, rgba(255,255,255,0.1) 0%, rgba(42,140,140,0.3) 100%);
+    aspect-ratio: 3/4;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 40px;
+  }
+  .hero-photo-icon { font-size: 5rem; margin-bottom: 16px; }
+  .hero-photo-text { color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+  .hero-stats {
+    display: flex; gap: 24px; margin-top: 36px;
+    padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.15);
+  }
+  .hero-stat { text-align: left; }
+  .hero-stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem; color: white; line-height: 1;
+  }
+  .hero-stat-label { font-size: 0.75rem; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--off-white);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+  }
+  .trust-items {
+    display: flex; align-items: center; justify-content: center;
+    gap: 40px; flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.82rem; color: var(--text-mid); font-weight: 500;
+  }
+  .trust-item .icon { color: var(--teal); font-size: 1rem; }
+
+  /* ── SECTION HEADERS ── */
+  .section-tag {
+    display: inline-block;
+    background: var(--teal-pale); color: var(--teal);
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; padding: 5px 14px; border-radius: 50px;
+    margin-bottom: 14px;
+  }
+  .section-header { text-align: center; margin-bottom: 52px; }
+  .section-header h2 { margin-bottom: 12px; }
+  .section-header p { color: var(--text-mid); max-width: 560px; margin: 0 auto; font-size: 1.05rem; }
+
+  /* ── RILEY'S STORY ── */
+  .story { background: var(--white); }
+  .story-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .story-visual {
+    position: relative;
+  }
+  .story-card {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+    border-radius: 24px; padding: 48px 40px;
+    color: white; position: relative; overflow: hidden;
+  }
+  .story-card::before {
+    content: '🥍';
+    position: absolute; right: -20px; bottom: -20px;
+    font-size: 9rem; opacity: 0.1;
+  }
+  .story-card-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem; margin-bottom: 4px;
+  }
+  .story-card-sub { color: rgba(255,255,255,0.75); font-size: 0.9rem; margin-bottom: 28px; }
+  .story-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+    padding: 6px 14px; border-radius: 50px; font-size: 0.8rem;
+    margin-bottom: 8px; width: fit-content;
+  }
+  .story-floating {
+    position: absolute; bottom: -20px; right: -20px;
+    background: var(--gold); color: white;
+    border-radius: 16px; padding: 16px 20px;
+    box-shadow: var(--shadow-lg);
+    font-size: 0.85rem; font-weight: 600;
+    text-align: center;
+  }
+  .story-content {}
+  .story-content .section-tag { display: block; margin-bottom: 14px; }
+  .story-text { color: var(--text-mid); margin-bottom: 16px; }
+  .story-milestones { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+  .milestone {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 14px 18px; background: var(--off-white);
+    border-radius: 12px; border-left: 3px solid var(--teal);
+  }
+  .milestone-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+  .milestone-text { font-size: 0.9rem; color: var(--text-mid); }
+  .milestone-text strong { color: var(--text); display: block; font-size: 0.95rem; }
+
+  /* ── WHY LAX WITH RY ── */
+  .why { background: var(--off-white); }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .feature-card {
+    background: white; border-radius: 18px; padding: 28px 24px;
+    border: 1px solid var(--border);
+    transition: all 0.3s; cursor: default;
+  }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--teal); }
+  .feature-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--teal-pale); display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 16px;
+  }
+  .feature-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  .feature-card p { font-size: 0.88rem; color: var(--text-mid); }
+
+  /* ── QUESTIONNAIRE FEATURE ── */
+  .quest-feature {
+    background: linear-gradient(135deg, var(--navy) 0%, #1F3A5A 100%);
+    color: white; position: relative; overflow: hidden;
+  }
+  .quest-feature::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: rgba(42,140,140,0.15);
+  }
+  .quest-feature::after {
+    content: '';
+    position: absolute; bottom: -80px; left: -80px;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: rgba(201,168,76,0.08);
+  }
+  .quest-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center; position: relative; z-index: 2;
+  }
+  .quest-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,168,76,0.2); border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold-light); padding: 6px 14px; border-radius: 50px;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .quest-feature h2 { color: white; margin-bottom: 16px; }
+  .quest-feature h2 em { color: var(--blush); font-style: italic; }
+  .quest-sub { color: rgba(255,255,255,0.75); margin-bottom: 28px; font-size: 1.05rem; }
+  .quest-benefits { display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px; }
+  .quest-benefit {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 0.95rem; color: rgba(255,255,255,0.88);
+  }
+  .quest-benefit::before {
+    content: '✓'; background: var(--teal); color: white;
+    width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 700; flex-shrink: 0;
+  }
+  .quest-card-stack { position: relative; }
+  .quest-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px; padding: 28px;
+    color: white;
+  }
+  .quest-card-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .quest-tracker-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.85rem;
+  }
+  .quest-tracker-row:last-child { border-bottom: none; }
+  .quest-status {
+    padding: 3px 10px; border-radius: 50px; font-size: 0.75rem; font-weight: 600;
+  }
+  .status-done { background: rgba(42,140,140,0.3); color: #7FDDDD; }
+  .status-pending { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.6); }
+  .status-sent { background: rgba(201,168,76,0.3); color: var(--gold-light); }
+
+  /* ── ROADMAP ── */
+  .roadmap { background: var(--white); }
+  .roadmap-steps {
+    display: flex; align-items: center; gap: 0;
+    overflow-x: auto; padding: 20px 0;
+    scrollbar-width: none;
+  }
+  .roadmap-steps::-webkit-scrollbar { display: none; }
+  .roadmap-step {
+    display: flex; flex-direction: column; align-items: center;
+    min-width: 120px; text-align: center; flex-shrink: 0;
+  }
+  .roadmap-bubble {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: var(--teal-pale); border: 2px solid var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 10px;
+    transition: all 0.3s;
+  }
+  .roadmap-step:hover .roadmap-bubble {
+    background: var(--teal); transform: scale(1.1);
+  }
+  .roadmap-step-label { font-size: 0.78rem; font-weight: 600; color: var(--text-mid); max-width: 90px; line-height: 1.3; }
+  .roadmap-arrow {
+    font-size: 1.2rem; color: var(--teal); margin: 0 -4px;
+    padding-bottom: 30px; flex-shrink: 0;
+  }
+
+  /* ── MEMBERSHIP ── */
+  .membership { background: var(--off-white); }
+  .plans-grid {
+    display: grid; grid-template-columns: 1fr 1.1fr;
+    gap: 24px; max-width: 800px; margin: 0 auto;
+  }
+  .plan-card {
+    background: white; border-radius: 24px; padding: 36px 32px;
+    border: 1.5px solid var(--border); position: relative;
+    transition: all 0.3s;
+  }
+  .plan-card.featured {
+    border-color: var(--teal); box-shadow: 0 8px 40px rgba(42,140,140,0.18);
+    background: linear-gradient(180deg, #FAFFFE 0%, white 100%);
+  }
+  .plan-badge-top {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--teal); color: white;
+    padding: 5px 18px; border-radius: 50px;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .plan-name { font-size: 0.85rem; font-weight: 700; color: var(--text-mid); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px; }
+  .plan-price {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3rem; color: var(--navy); line-height: 1;
+    margin-bottom: 4px;
+  }
+  .plan-price span { font-size: 1.2rem; vertical-align: super; font-family: 'DM Sans', sans-serif; font-weight: 600; }
+  .plan-period { font-size: 0.85rem; color: var(--text-light); margin-bottom: 24px; }
+  .plan-divider { height: 1px; background: var(--border); margin: 20px 0; }
+  .plan-feature {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 0.88rem; margin-bottom: 10px; color: var(--text-mid);
+  }
+  .plan-feature .check { color: var(--teal); font-weight: 700; flex-shrink: 0; }
+  .plan-feature .lock { color: var(--border); flex-shrink: 0; }
+  .plan-cta { width: 100%; margin-top: 24px; }
+  .plan-annual {
+    text-align: center; margin-top: 16px;
+    font-size: 0.82rem; color: var(--text-light);
+  }
+  .plan-annual strong { color: var(--teal); }
+
+  /* ── DASHBOARD PREVIEW ── */
+  .dashboard-section { background: white; }
+  .dashboard-preview {
+    background: var(--off-white); border-radius: 24px; padding: 36px;
+    border: 1px solid var(--border); overflow: hidden;
+  }
+  .dashboard-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 28px;
+  }
+  .dashboard-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+  }
+  .dashboard-date { font-size: 0.82rem; color: var(--text-light); }
+  .dashboard-widgets {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 16px; margin-bottom: 28px;
+  }
+  .widget {
+    background: white; border-radius: 16px; padding: 20px;
+    border: 1px solid var(--border); text-align: center;
+  }
+  .widget-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem; color: var(--navy); line-height: 1;
+  }
+  .widget-label { font-size: 0.75rem; color: var(--text-light); margin-top: 4px; }
+  .widget-icon { font-size: 1.3rem; margin-bottom: 8px; }
+  .tracker-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  .tracker-table th {
+    text-align: left; padding: 10px 14px;
+    font-size: 0.72rem; font-weight: 700; color: var(--text-light);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    border-bottom: 1px solid var(--border); background: var(--off-white);
+  }
+  .tracker-table td {
+    padding: 12px 14px; border-bottom: 1px solid var(--border);
+    color: var(--text-mid);
+  }
+  .tracker-table tr:last-child td { border-bottom: none; }
+  .pill {
+    display: inline-block; padding: 2px 10px; border-radius: 50px;
+    font-size: 0.72rem; font-weight: 600;
+  }
+  .pill-green { background: #DCFCE7; color: #166534; }
+  .pill-yellow { background: #FEF9C3; color: #854D0E; }
+  .pill-blue { background: #DBEAFE; color: #1E40AF; }
+  .pill-gray { background: var(--border); color: var(--text-light); }
+
+  /* ── RESOURCES ── */
+  .resources { background: var(--off-white); }
+  .resources-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .resource-card {
+    background: white; border-radius: 18px; padding: 28px 24px;
+    border: 1px solid var(--border); text-decoration: none;
+    transition: all 0.3s; display: block;
+  }
+  .resource-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--teal); }
+  .resource-card .icon { font-size: 2rem; margin-bottom: 14px; display: block; }
+  .resource-card h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--text); }
+  .resource-card p { font-size: 0.85rem; color: var(--text-mid); }
+  .resource-badge {
+    display: inline-block; margin-top: 14px;
+    font-size: 0.72rem; font-weight: 700; color: var(--teal);
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+
+  /* ── EMAIL TEMPLATES ── */
+  .templates { background: white; }
+  .template-tabs {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 28px; justify-content: center;
+  }
+  .tab-btn {
+    padding: 8px 18px; border-radius: 50px; border: 1.5px solid var(--border);
+    background: white; font-size: 0.85rem; cursor: pointer; font-family: 'DM Sans', sans-serif;
+    font-weight: 500; color: var(--text-mid); transition: all 0.2s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--teal); color: white; border-color: var(--teal);
+  }
+  .template-preview {
+    background: var(--off-white); border-radius: 20px; padding: 36px;
+    border: 1px solid var(--border); max-width: 680px; margin: 0 auto;
+  }
+  .email-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 24px; padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .email-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal) 0%, var(--navy) 100%);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 700; font-size: 1rem; flex-shrink: 0;
+  }
+  .email-meta { font-size: 0.82rem; color: var(--text-light); }
+  .email-meta strong { color: var(--text); font-size: 0.9rem; display: block; }
+  .email-subject { font-family: 'DM Serif Display', serif; font-size: 1.1rem; margin-bottom: 16px; }
+  .email-body { font-size: 0.9rem; color: var(--text-mid); line-height: 1.8; white-space: pre-line; }
+
+  /* ── SCHOOL HUB ── */
+  .school-hub { background: var(--off-white); }
+  .school-filters {
+    display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px;
+    justify-content: center;
+  }
+  .school-filter {
+    padding: 8px 16px; border-radius: 50px;
+    border: 1.5px solid var(--border); background: white;
+    font-size: 0.83rem; cursor: pointer; font-family: 'DM Sans', sans-serif;
+    color: var(--text-mid); transition: all 0.2s;
+  }
+  .school-filter.active, .school-filter:hover {
+    border-color: var(--teal); color: var(--teal); background: var(--teal-pale);
+  }
+  .schools-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .school-card {
+    background: white; border-radius: 16px; padding: 22px 20px;
+    border: 1px solid var(--border); transition: all 0.3s;
+  }
+  .school-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--navy); }
+  .school-name { font-family: 'DM Serif Display', serif; font-size: 1.1rem; margin-bottom: 4px; }
+  .school-meta { font-size: 0.8rem; color: var(--text-light); margin-bottom: 12px; }
+  .school-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .school-tag {
+    padding: 2px 8px; border-radius: 50px; font-size: 0.72rem; font-weight: 600;
+    background: var(--teal-pale); color: var(--teal);
+  }
+  .school-save { margin-top: 14px; font-size: 0.8rem; color: var(--text-light); cursor: pointer; transition: color 0.2s; }
+  .school-save:hover { color: var(--teal); }
+
+  /* ── RILEY'S REVIEWS ── */
+  .reviews { background: white; }
+  .review-card {
+    background: var(--off-white); border-radius: 20px; padding: 32px;
+    border: 1px solid var(--border);
+  }
+  .review-school-name { font-family: 'DM Serif Display', serif; font-size: 1.5rem; margin-bottom: 6px; }
+  .review-location { font-size: 0.85rem; color: var(--text-light); margin-bottom: 20px; }
+  .review-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 20px; }
+  .review-item { font-size: 0.88rem; }
+  .review-item-label { font-weight: 600; color: var(--text); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .review-item-val { color: var(--text-mid); margin-top: 2px; }
+  .review-stars { color: var(--gold); letter-spacing: 2px; }
+  .riley-note {
+    background: white; border-left: 3px solid var(--blush);
+    border-radius: 8px; padding: 16px 18px; margin-top: 16px;
+  }
+  .riley-note-label { font-size: 0.72rem; font-weight: 700; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .riley-note p { font-size: 0.9rem; color: var(--text-mid); font-style: italic; }
+
+  /* ── BLOG ── */
+  .blog { background: var(--off-white); }
+  .blog-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .blog-card {
+    background: white; border-radius: 18px; overflow: hidden;
+    border: 1px solid var(--border); transition: all 0.3s;
+  }
+  .blog-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .blog-thumb {
+    height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem;
+  }
+  .blog-body { padding: 22px 20px; }
+  .blog-tag {
+    font-size: 0.7rem; font-weight: 700; color: var(--teal);
+    text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px;
+  }
+  .blog-title { font-size: 1rem; margin-bottom: 8px; line-height: 1.35; }
+  .blog-excerpt { font-size: 0.83rem; color: var(--text-light); }
+  .blog-footer {
+    padding: 12px 20px; border-top: 1px solid var(--border);
+    font-size: 0.77rem; color: var(--text-light);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  /* ── ABOUT ── */
+  .about { background: white; }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1.4fr;
+    gap: 80px; align-items: center;
+  }
+  .about-card {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+    border-radius: 24px; padding: 48px 36px;
+    color: white; text-align: center; position: relative; overflow: hidden;
+  }
+  .about-card::before {
+    content: '🥍';
+    position: absolute; right: -30px; bottom: -20px;
+    font-size: 10rem; opacity: 0.07;
+  }
+  .about-photo {
+    width: 110px; height: 110px; border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem; margin: 0 auto 20px;
+    border: 3px solid rgba(255,255,255,0.3);
+  }
+  .about-name { font-family: 'DM Serif Display', serif; font-size: 1.8rem; margin-bottom: 4px; }
+  .about-title-sub { color: rgba(255,255,255,0.75); font-size: 0.9rem; margin-bottom: 20px; }
+  .about-facts { display: flex; flex-direction: column; gap: 8px; }
+  .about-fact {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.1); border-radius: 8px;
+    padding: 8px 14px; font-size: 0.85rem;
+  }
+  .about-content .section-tag { display: block; margin-bottom: 14px; }
+  .about-content h2 { margin-bottom: 16px; }
+  .about-content p { color: var(--text-mid); margin-bottom: 14px; }
+  .about-quote {
+    background: var(--teal-pale); border-left: 4px solid var(--teal);
+    border-radius: 8px; padding: 20px 22px; margin-top: 24px;
+  }
+  .about-quote p { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--teal); font-style: italic; margin: 0; }
+
+  /* ── PARENT SECTION ── */
+  .parents { background: var(--blush-light); }
+  .parent-topics {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .parent-card {
+    background: white; border-radius: 16px; padding: 24px;
+    border: 1px solid rgba(242,196,206,0.4);
+    transition: all 0.3s;
+  }
+  .parent-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .parent-icon { font-size: 1.8rem; margin-bottom: 10px; }
+  .parent-card h3 { font-size: 1rem; margin-bottom: 6px; }
+  .parent-card p { font-size: 0.83rem; color: var(--text-mid); }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--navy) 100%);
+    color: white; text-align: center; padding: 100px 20px;
+    position: relative; overflow: hidden;
+  }
+  .cta-banner::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .cta-banner h2 { color: white; margin-bottom: 14px; }
+  .cta-banner p { color: rgba(255,255,255,0.78); max-width: 540px; margin: 0 auto 36px; font-size: 1.05rem; }
+  .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-white {
+    background: white; color: var(--teal);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy); color: rgba(255,255,255,0.7);
+    padding: 64px 0 32px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; margin-bottom: 48px;
+  }
+  .footer-brand {}
+  .footer-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem; color: white; margin-bottom: 12px;
+  }
+  .footer-logo span { color: var(--teal-light); }
+  .footer-desc { font-size: 0.88rem; line-height: 1.7; margin-bottom: 20px; }
+  .footer-social { display: flex; gap: 10px; }
+  .social-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; cursor: pointer; transition: all 0.2s; text-decoration: none; color: white;
+  }
+  .social-btn:hover { background: var(--teal); }
+  .footer-col h4 { color: white; font-size: 0.85rem; font-weight: 700; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .footer-links { display: flex; flex-direction: column; gap: 8px; }
+  .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-links a:hover { color: white; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+    font-size: 0.8rem;
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(26,43,74,0.7); z-index: 1000;
+    align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white; border-radius: 24px; padding: 40px;
+    max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px;
+    background: var(--off-white); border: none; border-radius: 50%;
+    width: 32px; height: 32px; cursor: pointer; font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal h2 { margin-bottom: 8px; }
+  .modal .modal-sub { color: var(--text-mid); margin-bottom: 28px; font-size: 0.9rem; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+  .form-group input, .form-group select {
+    width: 100%; padding: 11px 14px; border-radius: 10px;
+    border: 1.5px solid var(--border); font-size: 0.9rem;
+    font-family: 'DM Sans', sans-serif; color: var(--text);
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus {
+    outline: none; border-color: var(--teal);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .modal-btn-group { display: flex; gap: 12px; margin-top: 24px; }
+  .modal-divider {
+    text-align: center; position: relative; margin: 20px 0;
+    font-size: 0.8rem; color: var(--text-light);
+  }
+  .modal-divider::before {
+    content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: var(--border);
+  }
+  .modal-divider span { background: white; padding: 0 14px; position: relative; }
+
+  /* ── CONTACT ── */
+  .contact { background: var(--off-white); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1.5fr;
+    gap: 60px; align-items: start;
+  }
+  .contact-info h2 { margin-bottom: 14px; }
+  .contact-info p { color: var(--text-mid); margin-bottom: 24px; }
+  .contact-items { display: flex; flex-direction: column; gap: 14px; }
+  .contact-item {
+    display: flex; align-items: center; gap: 14px;
+    font-size: 0.9rem;
+  }
+  .contact-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--teal-pale); display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .contact-form {
+    background: white; border-radius: 20px; padding: 36px;
+    border: 1px solid var(--border);
+  }
+  .form-textarea {
+    width: 100%; padding: 11px 14px; border-radius: 10px;
+    border: 1.5px solid var(--border); font-size: 0.9rem;
+    font-family: 'DM Sans', sans-serif; color: var(--text);
+    resize: vertical; min-height: 120px;
+    transition: border-color 0.2s;
+  }
+  .form-textarea:focus { outline: none; border-color: var(--teal); }
+
+  /* ── PAGE SECTIONS (SPA) ── */
+  .page-section { display: none; }
+  .page-section.active { display: block; }
+
+  /* ── NOTIFICATION ── */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: var(--navy); color: white;
+    padding: 14px 24px; border-radius: 50px;
+    font-size: 0.9rem; font-weight: 500;
+    box-shadow: var(--shadow-lg); z-index: 9999;
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-img { order: -1; }
+    .hero-photo-frame { max-width: 320px; aspect-ratio: 4/3; }
+    .story-grid, .about-grid, .contact-grid, .quest-inner { grid-template-columns: 1fr; gap: 40px; }
+    .features-grid, .resources-grid, .schools-grid, .blog-grid, .parent-topics { grid-template-columns: repeat(2, 1fr); }
+    .dashboard-widgets { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .plans-grid { grid-template-columns: 1fr; max-width: 400px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-stats { gap: 16px; }
+  }
+  @media (max-width: 600px) {
+    .section { padding: 56px 0; }
+    .features-grid, .resources-grid, .schools-grid, .blog-grid, .parent-topics { grid-template-columns: 1fr; }
+    .dashboard-widgets { grid-template-columns: repeat(2, 1fr); }
+    .review-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; }
+    .modal { padding: 28px 20px; }
+    .roadmap-steps { gap: 0; }
+    .template-tabs { gap: 6px; }
+    .tab-btn { font-size: 0.78rem; padding: 6px 14px; }
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.6s ease forwards; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+
+  /* Mobile nav menu */
+  .mobile-menu {
+    display: none; position: fixed; top: 64px; left: 0; right: 0;
+    background: white; border-bottom: 1px solid var(--border);
+    padding: 16px 20px; z-index: 99; flex-direction: column; gap: 4px;
+    box-shadow: var(--shadow);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    padding: 12px 4px; text-decoration: none; color: var(--text-mid);
+    font-size: 0.95rem; font-weight: 500; border-bottom: 1px solid var(--border);
+    transition: color 0.2s;
+  }
+  .mobile-menu a:last-child { border-bottom: none; }
+  .mobile-menu a:hover { color: var(--teal); }
+  .mobile-menu-btns { display: flex; gap: 10px; margin-top: 8px; }
+
+  /* Sticky progress */
+  .progress-bar {
+    position: fixed; top: 64px; left: 0; height: 2px;
+    background: linear-gradient(90deg, var(--teal), var(--gold));
+    z-index: 99; transition: width 0.1s;
+  }
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar" id="progressBar" style="width:0%"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" onclick="scrollToTop()">Lax With <span>Ry</span></a>
+    <div class="nav-links">
+      <a href="#" onclick="scrollTo('story')">Story</a>
+      <a href="#" onclick="scrollTo('questionnaires')">Questionnaires</a>
+      <a href="#" onclick="scrollTo('resources')">Resources</a>
+      <a href="#" onclick="scrollTo('schools')">Schools</a>
+      <a href="#" onclick="scrollTo('blog')">Blog</a>
+    </div>
+    <div class="nav-cta">
+      <button class="btn btn-outline" onclick="openModal('login')">Sign In</button>
+      <button class="btn btn-primary" onclick="openModal('signup')">Start Free</button>
+    </div>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="scrollTo('story'); toggleMenu()">Riley's Story</a>
+  <a href="#" onclick="scrollTo('questionnaires'); toggleMenu()">Questionnaires</a>
+  <a href="#" onclick="scrollTo('resources'); toggleMenu()">Resources</a>
+  <a href="#" onclick="scrollTo('schools'); toggleMenu()">Schools</a>
+  <a href="#" onclick="scrollTo('blog'); toggleMenu()">Blog</a>
+  <a href="#" onclick="scrollTo('contact'); toggleMenu()">Contact</a>
+  <div class="mobile-menu-btns">
+    <button class="btn btn-outline" style="flex:1" onclick="openModal('login')">Sign In</button>
+    <button class="btn btn-primary" style="flex:1" onclick="openModal('signup')">Start Free</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-text fade-up">
+      <div class="hero-eyebrow">🥍 Lacrosse Recruiting Platform</div>
+      <h1>From First Email<br>to <em>Commitment.</em></h1>
+      <p class="hero-sub">Helping athletes navigate recruiting with confidence — real experience, email templates, recruiting trackers, and step-by-step guidance from someone who just went through it.</p>
+      <div class="hero-btns">
+        <button class="btn btn-white btn-xl" onclick="openModal('signup')">Start Free →</button>
+        <button class="btn btn-gold btn-xl" onclick="openModal('premium')">Join Premium — $5/mo</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">50+</div>
+          <div class="hero-stat-label">Email Templates</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">200+</div>
+          <div class="hero-stat-label">Schools Tracked</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">1</div>
+          <div class="hero-stat-label">Real Athlete</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-img fade-up delay-2">
+      <div class="hero-photo-frame">
+        <div class="hero-photo-icon">🥍</div>
+        <div class="hero-photo-text" style="color:rgba(255,255,255,0.85); font-size: 1rem; font-family: 'DM Serif Display', serif; font-size: 1.2rem;">Riley DiStefano</div>
+        <div class="hero-photo-text" style="margin-top:6px; color:rgba(255,255,255,0.6);">Palm Beach Atlantic Commit<br>Myrtle Beach, SC</div>
+        <div style="margin-top: 20px; background: rgba(255,255,255,0.15); border-radius: 12px; padding: 12px 20px;">
+          <div style="color: var(--gold-light); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;">St. James High School</div>
+          <div style="color: rgba(255,255,255,0.7); font-size: 0.83rem; margin-top: 4px;">Class of 2027</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg class="hero-waves" viewBox="0 0 1440 120" preserveAspectRatio="none">
+    <path d="M0,60 C360,120 1080,0 1440,60 L1440,120 L0,120 Z" fill="white" opacity="0.08"/>
+    <path d="M0,80 C480,0 960,120 1440,80 L1440,120 L0,120 Z" fill="white" opacity="0.05"/>
+  </svg>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="container">
+    <div class="trust-items">
+      <div class="trust-item"><span class="icon">✓</span> Real athlete experience</div>
+      <div class="trust-item"><span class="icon">✓</span> Proven email templates</div>
+      <div class="trust-item"><span class="icon">✓</span> Full recruiting tracker</div>
+      <div class="trust-item"><span class="icon">✓</span> Questionnaire system</div>
+      <div class="trust-item"><span class="icon">✓</span> Cancel anytime</div>
+    </div>
+  </div>
+</div>
+
+<!-- RILEY'S STORY -->
+<section class="story section" id="story">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-visual">
+        <div class="story-card">
+          <div class="story-card-name">Riley DiStefano</div>
+          <div class="story-card-sub">Class of 2027 · Girls Lacrosse</div>
+          <div class="story-badge">🏠 Originally from New Jersey</div>
+          <div class="story-badge" style="margin-top:8px;">🌴 Myrtle Beach Lightning Lacrosse</div>
+          <div class="story-badge" style="margin-top:8px;">🏫 St. James High School</div>
+          <div class="story-badge" style="margin-top:8px;">🎓 Palm Beach Atlantic Commit</div>
+          <div style="margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.2);">
+            <p style="color: rgba(255,255,255,0.7); font-size: 0.88rem; font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 1rem; line-height: 1.65;">"I want to be the resource I wish I had when I started this whole process."</p>
+            <p style="color: rgba(255,255,255,0.5); font-size: 0.78rem; margin-top: 8px;">— Riley DiStefano</p>
+          </div>
+        </div>
+      </div>
+      <div class="story-content">
+        <div class="section-tag">Riley's Story</div>
+        <h2>Recruiting from a<br>Non-Traditional Area</h2>
+        <p class="story-text">I grew up in New Jersey — a lacrosse hotbed — but when my family moved to Myrtle Beach, I suddenly had to figure out how to get recruited from a place where lacrosse wasn't exactly on every college coach's radar.</p>
+        <p class="story-text">My dad started Myrtle Beach Lightning Lacrosse to create opportunities for athletes like me. But I still had to navigate the entire recruiting process basically from scratch — no older teammates who'd been through it, no local network of coaches who knew our program.</p>
+        <p class="story-text">I made mistakes. I sent emails too early. I missed questionnaire deadlines. I didn't know what coaches actually wanted to see. I figured it out the hard way so you don't have to.</p>
+        <div class="story-milestones">
+          <div class="milestone">
+            <div class="milestone-icon">📍</div>
+            <div class="milestone-text">
+              <strong>Started from scratch in Myrtle Beach</strong>
+              Navigated recruiting with no local lacrosse network or guidance
+            </div>
+          </div>
+          <div class="milestone">
+            <div class="milestone-icon">⚡</div>
+            <div class="milestone-text">
+              <strong>Myrtle Beach Lightning Lacrosse</strong>
+              Dad built the club from the ground up to create opportunities
+            </div>
+          </div>
+          <div class="milestone">
+            <div class="milestone-icon">🎓</div>
+            <div class="milestone-text">
+              <strong>Committed to Palm Beach Atlantic University</strong>
+              All the trial and error paid off — and now it helps you
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY LAX WITH RY -->
+<section class="why section" id="why">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Why Lax With Ry</div>
+      <h2>Everything You Need, in One Place</h2>
+      <p>No more guessing, no more Googling at midnight. Every tool, template, and resource you need from your first email to your commitment day.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📧</div>
+        <h3>Email Template Vault</h3>
+        <p>Real templates Riley actually used — initial emails, follow-ups, camp emails, visit requests, and more. Never stare at a blank page again.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3>Questionnaire System</h3>
+        <p>The most underrated recruiting tool. Track every questionnaire, completion status, and follow-up action all in one dashboard.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Recruiting Tracker</h3>
+        <p>Log every school, every interaction, every offer. See your entire recruiting journey at a glance with progress bars and status updates.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏫</div>
+        <h3>School Research Hub</h3>
+        <p>Search and compare schools by division, state, conference, major, tuition, and more. Save your favorites and compare side by side.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📝</div>
+        <h3>Riley's School Reviews</h3>
+        <p>Honest, detailed campus reviews from Riley herself — dorms, food, facilities, team culture, academics, and everything coaches won't tell you.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🗺️</div>
+        <h3>Recruiting Roadmap</h3>
+        <p>A clear, step-by-step path from building your school list to committing. Know exactly what to do and when to do it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUESTIONNAIRE FEATURE -->
+<section class="quest-feature section" id="questionnaires">
+  <div class="container">
+    <div class="quest-inner">
+      <div>
+        <div class="quest-badge">⭐ Most Underrated Recruiting Tool</div>
+        <h2>The First Thing You Should Do<br>at <em>Every School</em></h2>
+        <p class="quest-sub">Most athletes spend hours perfecting their highlight video and crafting the perfect email — but skip the one step that actually gets you into a coach's database.</p>
+        <div class="quest-benefits">
+          <div class="quest-benefit">Complete questionnaires before ever emailing a coach</div>
+          <div class="quest-benefit">Get into coach databases before the competition does</div>
+          <div class="quest-benefit">Demonstrate genuine interest — coaches notice</div>
+          <div class="quest-benefit">Start receiving camp invites and recruiting updates</div>
+          <div class="quest-benefit">Stay on their radar even when you can't be in contact</div>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-lg" onclick="openModal('signup')">Track My Questionnaires</button>
+          <button class="btn btn-outline" style="color:rgba(255,255,255,0.8); border-color:rgba(255,255,255,0.3);" onclick="scrollTo('blog')">Read the Full Guide</button>
+        </div>
+      </div>
+      <div class="quest-card-stack">
+        <div class="quest-card">
+          <div class="quest-card-title">📋 Questionnaire Tracker</div>
+          <div class="quest-tracker-row">
+            <span>Clemson University</span>
+            <span class="quest-status status-done">✓ Complete</span>
+          </div>
+          <div class="quest-tracker-row">
+            <span>High Point University</span>
+            <span class="quest-status status-done">✓ Complete</span>
+          </div>
+          <div class="quest-tracker-row">
+            <span>University of Florida</span>
+            <span class="quest-status status-sent">📨 Submitted</span>
+          </div>
+          <div class="quest-tracker-row">
+            <span>Furman University</span>
+            <span class="quest-status status-pending">Pending</span>
+          </div>
+          <div class="quest-tracker-row">
+            <span>Coastal Carolina</span>
+            <span class="quest-status status-pending">Pending</span>
+          </div>
+          <div style="margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.1);">
+            <div style="font-size: 0.78rem; color: rgba(255,255,255,0.5); margin-bottom: 8px;">OVERALL COMPLETION</div>
+            <div style="background: rgba(255,255,255,0.1); border-radius: 50px; height: 8px;">
+              <div style="background: linear-gradient(90deg, var(--teal-light), var(--gold)); width: 60%; height: 100%; border-radius: 50px;"></div>
+            </div>
+            <div style="font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-top: 6px;">3 of 5 schools — 60%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="roadmap section" id="roadmap">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Recruiting Roadmap</div>
+      <h2>Your Path from Start to Commitment</h2>
+      <p>Recruiting doesn't have to feel overwhelming. Here's exactly how it works, step by step.</p>
+    </div>
+    <div class="roadmap-steps">
+      <div class="roadmap-step">
+        <div class="roadmap-bubble">📚</div>
+        <div class="roadmap-step-label">Build School List</div>
+      </div>
+      <div class="roadmap-arrow">→</div>
+      <div class="roadmap-step">
+        <div class="roadmap-bubble">📋</div>
+        <div class="roadmap-step-label">Complete Questionnaires</div>
+      </div>
+      <div class="roadmap-arrow">→</div>
+      <div class="roadmap-step">
+        <div class="roadmap-bubble">📧</div>
+        <div class="roadmap-step-label">Send Initial Email</div>
+      </div>
+      <div class="roadmap-arrow">→</div>
+      <div class="roadmap-step">
+        <div class="roadmap-bubble">📨</div>
+        <div class="roadmap-step-label">Follow Up</div>
+      </div>
+      <div class="roadmap-arrow">→</div>
+      <div class="roadmap-step">
+        <div class="roadmap-bubble">🏕️</div>
+        <div class="roadmap-step-label">Attend Camps</div>
+      </div>
+      <div class="roadmap-arrow">→</div>
+      <div class="roadmap-step">
+        <div class="roadmap-bubble">🏫</div>
+        <div class="roadmap-step-label">Visit Schools</div>
+      </div>
+      <div class="roadmap-arrow">→</div>
+      <div class="roadmap-step">
+        <div class="roadmap-bubble">🎯</div>
+        <div class="roadmap-step-label">Receive Offer</div>
+      </div>
+      <div class="roadmap-arrow">→</div>
+      <div class="roadmap-step">
+        <div class="roadmap-bubble" style="background: var(--teal); border-color: var(--teal);">🎉</div>
+        <div class="roadmap-step-label" style="font-weight:700; color: var(--teal);">Commit!</div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top: 40px;">
+      <button class="btn btn-primary btn-lg" onclick="openModal('signup')">Get Your Personalized Roadmap</button>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section class="membership section" id="membership">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Membership</div>
+      <h2>Simple, Honest Pricing</h2>
+      <p>Start free and upgrade when you're ready. Premium unlocks every tool, template, and resource on the platform.</p>
+    </div>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <div class="plan-name">Free</div>
+        <div class="plan-price"><span>$</span>0</div>
+        <div class="plan-period">Forever free — no credit card needed</div>
+        <div class="plan-divider"></div>
+        <div class="plan-feature"><span class="check">✓</span> Recruiting Blog</div>
+        <div class="plan-feature"><span class="check">✓</span> Riley's Full Story</div>
+        <div class="plan-feature"><span class="check">✓</span> Basic Recruiting Checklist</div>
+        <div class="plan-feature"><span class="check">✓</span> 3 Sample Email Templates</div>
+        <div class="plan-feature"><span class="check">✓</span> Basic Recruiting Timeline</div>
+        <div class="plan-feature"><span class="lock">🔒</span> <span style="color:var(--text-light)">Full Email Template Vault</span></div>
+        <div class="plan-feature"><span class="lock">🔒</span> <span style="color:var(--text-light)">Recruiting Tracker</span></div>
+        <div class="plan-feature"><span class="lock">🔒</span> <span style="color:var(--text-light)">Questionnaire System</span></div>
+        <div class="plan-feature"><span class="lock">🔒</span> <span style="color:var(--text-light)">School Research Hub</span></div>
+        <button class="btn btn-outline plan-cta btn-lg" onclick="openModal('signup')">Get Started Free</button>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-badge-top">Most Popular</div>
+        <div class="plan-name" style="color:var(--teal)">Premium</div>
+        <div class="plan-price" style="color:var(--teal)"><span>$</span>5</div>
+        <div class="plan-period">per month · cancel anytime</div>
+        <div class="plan-divider"></div>
+        <div class="plan-feature"><span class="check">✓</span> Everything in Free</div>
+        <div class="plan-feature"><span class="check">✓</span> Full Email Template Vault (50+ templates)</div>
+        <div class="plan-feature"><span class="check">✓</span> Complete Recruiting Tracker</div>
+        <div class="plan-feature"><span class="check">✓</span> Questionnaire Tracker + Guide</div>
+        <div class="plan-feature"><span class="check">✓</span> School Research Hub + Saved Schools</div>
+        <div class="plan-feature"><span class="check">✓</span> Riley's School Visit Reviews</div>
+        <div class="plan-feature"><span class="check">✓</span> Member Dashboard</div>
+        <div class="plan-feature"><span class="check">✓</span> Full Resource Vault</div>
+        <div class="plan-feature"><span class="check">✓</span> Parent Portal</div>
+        <button class="btn btn-primary plan-cta btn-lg" onclick="openModal('premium')">Join Premium →</button>
+        <div class="plan-annual">Or save 18% — <strong>$49/year</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD PREVIEW -->
+<section class="dashboard-section section" id="dashboard">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Member Dashboard</div>
+      <h2>Your Entire Recruiting Journey,<br>Organized</h2>
+      <p>See everything at a glance. Track your progress, log every interaction, and never let a school fall through the cracks.</p>
+    </div>
+    <div class="dashboard-preview">
+      <div class="dashboard-header">
+        <div>
+          <div class="dashboard-title">👋 Welcome back, Sarah</div>
+          <div class="dashboard-date">Season: Junior Year · June 2026</div>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('signup')">Try It Free</button>
+      </div>
+      <div class="dashboard-widgets">
+        <div class="widget">
+          <div class="widget-icon">🏫</div>
+          <div class="widget-num">12</div>
+          <div class="widget-label">Schools Researched</div>
+        </div>
+        <div class="widget">
+          <div class="widget-icon">📋</div>
+          <div class="widget-num">8</div>
+          <div class="widget-label">Questionnaires Done</div>
+        </div>
+        <div class="widget">
+          <div class="widget-icon">📧</div>
+          <div class="widget-num">6</div>
+          <div class="widget-label">Emails Sent</div>
+        </div>
+        <div class="widget">
+          <div class="widget-icon">💬</div>
+          <div class="widget-num">3</div>
+          <div class="widget-label">Coach Responses</div>
+        </div>
+      </div>
+      <div style="background: white; border-radius: 16px; border: 1px solid var(--border); overflow: hidden;">
+        <div style="padding: 16px 20px; border-bottom: 1px solid var(--border); font-weight: 600; font-size: 0.9rem;">Recruiting Tracker</div>
+        <div style="overflow-x:auto;">
+          <table class="tracker-table">
+            <thead>
+              <tr>
+                <th>School</th>
+                <th>Division</th>
+                <th>Questionnaire</th>
+                <th>Email Sent</th>
+                <th>Response</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Clemson</strong></td>
+                <td>D1</td>
+                <td><span class="pill pill-green">✓ Done</span></td>
+                <td><span class="pill pill-green">✓ Sent</span></td>
+                <td><span class="pill pill-blue">Received</span></td>
+                <td><span class="pill pill-blue">Active</span></td>
+              </tr>
+              <tr>
+                <td><strong>High Point</strong></td>
+                <td>D1</td>
+                <td><span class="pill pill-green">✓ Done</span></td>
+                <td><span class="pill pill-green">✓ Sent</span></td>
+                <td><span class="pill pill-yellow">Pending</span></td>
+                <td><span class="pill pill-yellow">Following Up</span></td>
+              </tr>
+              <tr>
+                <td><strong>Palm Beach Atlantic</strong></td>
+                <td>D2</td>
+                <td><span class="pill pill-green">✓ Done</span></td>
+                <td><span class="pill pill-green">✓ Sent</span></td>
+                <td><span class="pill pill-green">✓ Offer</span></td>
+                <td><span class="pill pill-green">Committed ⭐</span></td>
+              </tr>
+              <tr>
+                <td><strong>Anderson University</strong></td>
+                <td>D2</td>
+                <td><span class="pill pill-green">✓ Done</span></td>
+                <td><span class="pill pill-yellow">Drafting</span></td>
+                <td><span class="pill pill-gray">—</span></td>
+                <td><span class="pill pill-gray">Researching</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMAIL TEMPLATES -->
+<section class="templates section" id="templates">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Email Template Vault</div>
+      <h2>Never Write an Email from Scratch</h2>
+      <p>Real templates Riley used during her recruiting process. Customizable, organized by category, and ready to send.</p>
+    </div>
+    <div class="template-tabs">
+      <button class="tab-btn active" onclick="showTemplate('initial')">Initial Email</button>
+      <button class="tab-btn" onclick="showTemplate('tournament')">Tournament</button>
+      <button class="tab-btn" onclick="showTemplate('camp')">Camp Email</button>
+      <button class="tab-btn" onclick="showTemplate('followup')">Follow-Up</button>
+      <button class="tab-btn" onclick="showTemplate('visit')">Visit Request</button>
+      <button class="tab-btn" onclick="showTemplate('thankyou')">Thank You</button>
+    </div>
+    <div class="template-preview" id="templatePreview">
+      <div class="email-header">
+        <div class="email-avatar">R</div>
+        <div>
+          <div class="email-meta"><strong>Riley DiStefano</strong> to Coach [Name]</div>
+          <div class="email-meta">via Student Athlete Email</div>
+        </div>
+      </div>
+      <div class="email-subject" id="emailSubject">Subject: Prospective Student-Athlete — Riley DiStefano | Class of 2027 | Attack</div>
+      <div class="email-body" id="emailBody">Dear Coach [Last Name],
+
+My name is Riley DiStefano, and I am a Class of 2027 attack/midfielder from Myrtle Beach, South Carolina, attending St. James High School. I am reaching out to express my genuine interest in [University Name] and your lacrosse program.
+
+I play for Myrtle Beach Lightning Lacrosse, where I have [stats/highlights]. I have completed your recruiting questionnaire on your athletics website and would love the opportunity to learn more about your program.
+
+[University Name] stands out to me because of [specific reason — mention something real about the school or program].
+
+I have attached my highlight video and academic profile below. I would love to connect when you have the opportunity. Please let me know if there is anything else you would like from me.
+
+Thank you so much for your time, Coach.
+
+Warmly,
+Riley DiStefano
+Class of 2027 | Attack/Midfielder
+St. James High School | Myrtle Beach, SC
+GPA: [X.XX] | SAT/ACT: [Score]
+📧 [email] | 📱 [phone]
+🎥 Highlight Video: [link]</div>
+    </div>
+    <div style="text-align:center; margin-top:28px;">
+      <button class="btn btn-primary btn-lg" onclick="openModal('premium')">Access All 50+ Templates →</button>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section class="resources section" id="resources">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Resource Vault</div>
+      <h2>Every Guide You Need,<br>Built with Athletes in Mind</h2>
+      <p>No fluff. Just practical, actionable resources that actually help you get recruited.</p>
+    </div>
+    <div class="resources-grid">
+      <div class="resource-card">
+        <span class="icon">🗓️</span>
+        <h3>Recruiting Timeline</h3>
+        <p>Know exactly what you should be doing every month from freshman through senior year.</p>
+        <span class="resource-badge">Free →</span>
+      </div>
+      <div class="resource-card">
+        <span class="icon">✅</span>
+        <h3>Recruiting Checklist</h3>
+        <p>A complete checklist so you never miss a step — from first questionnaire to commitment day.</p>
+        <span class="resource-badge">Free →</span>
+      </div>
+      <div class="resource-card" onclick="openModal('premium')" style="cursor:pointer;">
+        <span class="icon">🏕️</span>
+        <h3>Camp Checklist</h3>
+        <p>What to bring, what to wear, how to stand out, and what to do when you get home.</p>
+        <span class="resource-badge" style="color:var(--gold)">Premium ⭐</span>
+      </div>
+      <div class="resource-card" onclick="openModal('premium')" style="cursor:pointer;">
+        <span class="icon">🏫</span>
+        <h3>Visit Checklist</h3>
+        <p>How to make the most of every official and unofficial visit. Questions to ask, things to notice.</p>
+        <span class="resource-badge" style="color:var(--gold)">Premium ⭐</span>
+      </div>
+      <div class="resource-card" onclick="openModal('premium')" style="cursor:pointer;">
+        <span class="icon">📱</span>
+        <h3>Social Media Guide</h3>
+        <p>How coaches actually use social media to evaluate recruits — and how to make sure your profile helps, not hurts.</p>
+        <span class="resource-badge" style="color:var(--gold)">Premium ⭐</span>
+      </div>
+      <div class="resource-card" onclick="openModal('premium')" style="cursor:pointer;">
+        <span class="icon">🎥</span>
+        <h3>Highlight Video Guide</h3>
+        <p>What coaches want to see, how long it should be, what clips to include, and who should make it.</p>
+        <span class="resource-badge" style="color:var(--gold)">Premium ⭐</span>
+      </div>
+      <div class="resource-card" onclick="openModal('premium')" style="cursor:pointer;">
+        <span class="icon">❓</span>
+        <h3>Questions to Ask Coaches</h3>
+        <p>Smart questions that make you stand out and help you actually evaluate if the program is right for you.</p>
+        <span class="resource-badge" style="color:var(--gold)">Premium ⭐</span>
+      </div>
+      <div class="resource-card" onclick="openModal('premium')" style="cursor:pointer;">
+        <span class="icon">🗣️</span>
+        <h3>Questions to Ask Players</h3>
+        <p>The honest questions you can only ask current players — what the coach is actually like, team culture, real daily life.</p>
+        <span class="resource-badge" style="color:var(--gold)">Premium ⭐</span>
+      </div>
+      <div class="resource-card" onclick="openModal('premium')" style="cursor:pointer;">
+        <span class="icon">⚠️</span>
+        <h3>Recruiting Mistakes to Avoid</h3>
+        <p>Riley's honest list of what she did wrong so you don't have to learn the expensive way.</p>
+        <span class="resource-badge" style="color:var(--gold)">Premium ⭐</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHOOL HUB -->
+<section class="school-hub section" id="schools">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">School Research Hub</div>
+      <h2>Find Schools That Actually Fit You</h2>
+      <p>Search, filter, compare, and save schools. Your list should be built around your goals — not just rankings.</p>
+    </div>
+    <div class="school-filters">
+      <button class="school-filter active" onclick="filterSchools('all', this)">All Schools</button>
+      <button class="school-filter" onclick="filterSchools('D1', this)">Division I</button>
+      <button class="school-filter" onclick="filterSchools('D2', this)">Division II</button>
+      <button class="school-filter" onclick="filterSchools('SC', this)">South Carolina</button>
+      <button class="school-filter" onclick="filterSchools('FL', this)">Florida</button>
+      <button class="school-filter" onclick="filterSchools('NC', this)">North Carolina</button>
+    </div>
+    <div class="schools-grid" id="schoolsGrid">
+      <div class="school-card" data-div="D1" data-state="SC">
+        <div class="school-name">Clemson University</div>
+        <div class="school-meta">Clemson, SC · ACC · ~26,000 students</div>
+        <div class="school-tags">
+          <span class="school-tag">D1</span>
+          <span class="school-tag">ACC</span>
+          <span class="school-tag">SC</span>
+        </div>
+        <div class="school-save" onclick="saveSchool(this)">🤍 Save School</div>
+      </div>
+      <div class="school-card" data-div="D1" data-state="NC">
+        <div class="school-name">High Point University</div>
+        <div class="school-meta">High Point, NC · Big South · ~6,000 students</div>
+        <div class="school-tags">
+          <span class="school-tag">D1</span>
+          <span class="school-tag">Big South</span>
+          <span class="school-tag">NC</span>
+        </div>
+        <div class="school-save" onclick="saveSchool(this)">🤍 Save School</div>
+      </div>
+      <div class="school-card" data-div="D2" data-state="SC">
+        <div class="school-name">Anderson University</div>
+        <div class="school-meta">Anderson, SC · Conference Carolinas · ~3,500 students</div>
+        <div class="school-tags">
+          <span class="school-tag">D2</span>
+          <span class="school-tag">Carolinas</span>
+          <span class="school-tag">SC</span>
+        </div>
+        <div class="school-save" onclick="saveSchool(this)">🤍 Save School</div>
+      </div>
+      <div class="school-card" data-div="D1" data-state="FL">
+        <div class="school-name">University of Florida</div>
+        <div class="school-meta">Gainesville, FL · SEC · ~57,000 students</div>
+        <div class="school-tags">
+          <span class="school-tag">D1</span>
+          <span class="school-tag">SEC</span>
+          <span class="school-tag">FL</span>
+        </div>
+        <div class="school-save" onclick="saveSchool(this)">🤍 Save School</div>
+      </div>
+      <div class="school-card" data-div="D2" data-state="FL">
+        <div class="school-name">Palm Beach Atlantic</div>
+        <div class="school-meta">West Palm Beach, FL · SSC · ~3,700 students</div>
+        <div class="school-tags">
+          <span class="school-tag">D2</span>
+          <span class="school-tag">SSC</span>
+          <span class="school-tag">FL</span>
+          <span class="school-tag" style="background:#FEF9C3; color:#854D0E;">⭐ Riley's Choice</span>
+        </div>
+        <div class="school-save" onclick="saveSchool(this)">🤍 Save School</div>
+      </div>
+      <div class="school-card" data-div="D1" data-state="FL">
+        <div class="school-name">University of Tampa</div>
+        <div class="school-meta">Tampa, FL · SSC · ~11,000 students</div>
+        <div class="school-tags">
+          <span class="school-tag">D2</span>
+          <span class="school-tag">SSC</span>
+          <span class="school-tag">FL</span>
+        </div>
+        <div class="school-save" onclick="saveSchool(this)">🤍 Save School</div>
+      </div>
+      <div class="school-card" data-div="D1" data-state="NC">
+        <div class="school-name">Duke University</div>
+        <div class="school-meta">Durham, NC · ACC · ~17,000 students</div>
+        <div class="school-tags">
+          <span class="school-tag">D1</span>
+          <span class="school-tag">ACC</span>
+          <span class="school-tag">NC</span>
+        </div>
+        <div class="school-save" onclick="saveSchool(this)">🤍 Save School</div>
+      </div>
+      <div class="school-card" data-div="D1" data-state="NC">
+        <div class="school-name">Furman University</div>
+        <div class="school-meta">Greenville, SC · SoCon · ~3,200 students</div>
+        <div class="school-tags">
+          <span class="school-tag">D1</span>
+          <span class="school-tag">SoCon</span>
+          <span class="school-tag">SC</span>
+        </div>
+        <div class="school-save" onclick="saveSchool(this)">🤍 Save School</div>
+      </div>
+      <div class="school-card" data-div="D1" data-state="SC">
+        <div class="school-name">Coastal Carolina</div>
+        <div class="school-meta">Conway, SC · Sun Belt · ~12,000 students</div>
+        <div class="school-tags">
+          <span class="school-tag">D1</span>
+          <span class="school-tag">Sun Belt</span>
+          <span class="school-tag">SC</span>
+        </div>
+        <div class="school-save" onclick="saveSchool(this)">🤍 Save School</div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:32px;">
+      <button class="btn btn-primary btn-lg" onclick="openModal('premium')">Access Full School Database →</button>
+    </div>
+  </div>
+</section>
+
+<!-- RILEY'S REVIEWS -->
+<section class="reviews section" id="reviews">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Riley's School Visit Notes</div>
+      <h2>Honest Reviews from Someone<br>Who Actually Visited</h2>
+      <p>These are Riley's real impressions — the stuff coaches won't tell you and brochures can't capture.</p>
+    </div>
+    <div class="review-card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+        <div>
+          <div class="review-school-name">Palm Beach Atlantic University</div>
+          <div class="review-location">📍 West Palm Beach, Florida · Division II · SSC</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="review-stars">★★★★★</div>
+          <div style="font-size:0.8rem; color:var(--text-light); margin-top:4px;">Riley's Overall Rating</div>
+        </div>
+      </div>
+      <div class="review-grid">
+        <div class="review-item">
+          <div class="review-item-label">Campus Feel</div>
+          <div class="review-item-val">Beautiful, safe, coastal. Right on the water in West Palm Beach. Feels like a real community.</div>
+        </div>
+        <div class="review-item">
+          <div class="review-item-label">Academics</div>
+          <div class="review-item-val">Strong business programs. Great for athletes because of flexible scheduling support.</div>
+        </div>
+        <div class="review-item">
+          <div class="review-item-label">Athletics Facilities</div>
+          <div class="review-item-val">Clean, newer facilities. The lacrosse field is well-maintained and competitive.</div>
+        </div>
+        <div class="review-item">
+          <div class="review-item-label">Team Culture</div>
+          <div class="review-item-val">The players were so welcoming during my visit. You could immediately tell the culture was positive and competitive.</div>
+        </div>
+      </div>
+      <div class="riley-note">
+        <div class="riley-note-label">Riley's Personal Note</div>
+        <p>"The moment I walked on campus, something just clicked. The coaches were genuine, the players were people I actually wanted to be around, and the school matched everything I was looking for academically. Trust your gut on visits — it really matters."</p>
+      </div>
+      <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
+        <span class="pill pill-green">Pros: Location, Culture, Community</span>
+        <span style="background:#FEE2E2; color:#991B1B;" class="pill">Smaller campus</span>
+        <span class="pill pill-blue">Estimated Cost: ~$34K/year</span>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:32px;">
+      <button class="btn btn-primary btn-lg" onclick="openModal('premium')">Read All School Reviews →</button>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="blog section" id="blog">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Blog</div>
+      <h2>Real Advice from a Real Athlete</h2>
+      <p>No generic recruiting content here. These are the articles Riley wishes she'd had.</p>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-thumb" style="background: linear-gradient(135deg, var(--teal-pale), #C8EFE2);">📋</div>
+        <div class="blog-body">
+          <div class="blog-tag">Questionnaires</div>
+          <h3 class="blog-title">Why Recruiting Questionnaires Are the Most Underrated Tool in Recruiting</h3>
+          <p class="blog-excerpt">Most athletes overlook this completely. Here's why it should be your very first step at every school on your list.</p>
+        </div>
+        <div class="blog-footer"><span>5 min read</span><button class="btn btn-outline" style="padding:4px 14px; font-size:0.78rem;" onclick="openModal('signup')">Read →</button></div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb" style="background: linear-gradient(135deg, #FCE4EC, var(--blush));">❌</div>
+        <div class="blog-body">
+          <div class="blog-tag">Honest Advice</div>
+          <h3 class="blog-title">Recruiting Mistakes I Made (So You Don't Have To)</h3>
+          <p class="blog-excerpt">I emailed too early. I didn't follow up. I picked wrong camps. Here's the full honest list of what I'd do differently.</p>
+        </div>
+        <div class="blog-footer"><span>8 min read</span><button class="btn btn-outline" style="padding:4px 14px; font-size:0.78rem;" onclick="openModal('signup')">Read →</button></div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb" style="background: linear-gradient(135deg, #FFF9E6, #FEF3C7);">🏫</div>
+        <div class="blog-body">
+          <div class="blog-tag">School List</div>
+          <h3 class="blog-title">How to Build a School List That Actually Makes Sense</h3>
+          <p class="blog-excerpt">Division, size, location, cost, culture — here's how to balance all of it and build a real, realistic list.</p>
+        </div>
+        <div class="blog-footer"><span>6 min read</span><button class="btn btn-outline" style="padding:4px 14px; font-size:0.78rem;" onclick="openModal('signup')">Read →</button></div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb" style="background: linear-gradient(135deg, #EDE9FE, #DDD6FE);">❓</div>
+        <div class="blog-body">
+          <div class="blog-tag">Visits</div>
+          <h3 class="blog-title">Questions to Ask Coaches on Your Visit (That Actually Matter)</h3>
+          <p class="blog-excerpt">Smart questions show coaches you're serious — and help you actually figure out if this is the right fit.</p>
+        </div>
+        <div class="blog-footer"><span>4 min read</span><button class="btn btn-outline" style="padding:4px 14px; font-size:0.78rem;" onclick="openModal('signup')">Read →</button></div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb" style="background: linear-gradient(135deg, #E0F2FE, #BAE6FD);">🏕️</div>
+        <div class="blog-body">
+          <div class="blog-tag">Camps</div>
+          <h3 class="blog-title">How to Make the Most of a Recruiting Camp</h3>
+          <p class="blog-excerpt">What to bring, how to introduce yourself to coaches, and what to do the day after — the complete guide.</p>
+        </div>
+        <div class="blog-footer"><span>5 min read</span><button class="btn btn-outline" style="padding:4px 14px; font-size:0.78rem;" onclick="openModal('signup')">Read →</button></div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb" style="background: linear-gradient(135deg, var(--teal-pale), #B2E8E8);">🎉</div>
+        <div class="blog-body">
+          <div class="blog-tag">Riley's Story</div>
+          <h3 class="blog-title">How I Committed to Palm Beach Atlantic University</h3>
+          <p class="blog-excerpt">The full story — from that first email to the phone call I'd been waiting for. What the process really looked like.</p>
+        </div>
+        <div class="blog-footer"><span>10 min read</span><button class="btn btn-outline" style="padding:4px 14px; font-size:0.78rem;" onclick="openModal('signup')">Read →</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARENT SECTION -->
+<section class="parents section" id="parents">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Parent Portal</div>
+      <h2>For the Parents Making<br>This All Possible</h2>
+      <p>Recruiting is a family journey. Here's everything parents need to know to support their athlete — without overstepping.</p>
+    </div>
+    <div class="parent-topics">
+      <div class="parent-card">
+        <div class="parent-icon">🗓️</div>
+        <h3>Recruiting Timeline</h3>
+        <p>When coaches can contact your athlete, what the dead period means, and what to expect at each stage.</p>
+      </div>
+      <div class="parent-card">
+        <div class="parent-icon">✈️</div>
+        <h3>Travel Planning</h3>
+        <p>How to plan visits, what camps to prioritize, and how to balance the schedule with school and budget.</p>
+      </div>
+      <div class="parent-card">
+        <div class="parent-icon">💬</div>
+        <h3>Communication Tips</h3>
+        <p>How parents should (and shouldn't) communicate with coaches. Hint: let your athlete lead.</p>
+      </div>
+      <div class="parent-card">
+        <div class="parent-icon">💰</div>
+        <h3>Financial Aid Basics</h3>
+        <p>Athletic scholarships, academic aid, and how they work together. What to expect and what to ask.</p>
+      </div>
+      <div class="parent-card">
+        <div class="parent-icon">🎓</div>
+        <h3>Scholarship Guide</h3>
+        <p>How D1, D2, and D3 athletic scholarships work — and why the full picture matters more than the number.</p>
+      </div>
+      <div class="parent-card">
+        <div class="parent-icon">❓</div>
+        <h3>Questions Parents Should Ask</h3>
+        <p>Smart questions for coaches about academics, graduation rates, team culture, and athlete support.</p>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:32px;">
+      <button class="btn btn-primary btn-lg" onclick="openModal('premium')">Access Parent Portal →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-photo">🥍</div>
+        <div class="about-name">Riley DiStefano</div>
+        <div class="about-title-sub">Founder, Lax With Ry</div>
+        <div class="about-facts">
+          <div class="about-fact">🏫 St. James High School, Myrtle Beach SC</div>
+          <div class="about-fact">⚡ Myrtle Beach Lightning Lacrosse</div>
+          <div class="about-fact">🎓 Palm Beach Atlantic University Commit</div>
+          <div class="about-fact">📚 Business & Marketing</div>
+          <div class="about-fact">⚔️ Attack / Midfielder · Class of 2027</div>
+        </div>
+      </div>
+      <div class="about-content">
+        <div class="section-tag">About Riley</div>
+        <h2>The Resource I Wish I Had</h2>
+        <p>I started Lax With Ry because I spent two years learning recruiting the hard way. I made mistakes, figured things out on my own, and eventually committed to my dream school — but I kept thinking about all the athletes who don't have to go through that alone.</p>
+        <p>I grew up in New Jersey and moved to Myrtle Beach, South Carolina — not exactly a lacrosse powerhouse. My dad built Myrtle Beach Lightning Lacrosse from the ground up so athletes in our area would have opportunities. I learned the recruiting process with no network, no older teammates who'd been through it, and a lot of Googling at midnight.</p>
+        <p>After committing to Palm Beach Atlantic University, I built Lax With Ry to be the resource I wished existed. Real templates. Honest reviews. Practical tools. And advice that sounds like an older teammate — not a corporation.</p>
+        <div class="about-quote">
+          <p>"You don't have to figure this out alone. I went through it so I could help you do it better."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="container" style="position:relative; z-index:2;">
+    <div class="section-tag" style="background: rgba(255,255,255,0.15); color: var(--gold-light);">Start Today</div>
+    <h2 style="margin-top:12px;">Your Recruiting Journey<br>Starts Now</h2>
+    <p>Join athletes who are organizing their recruiting, tracking their schools, and moving forward with confidence. Start free, upgrade when you're ready.</p>
+    <div class="cta-btns">
+      <button class="btn btn-white btn-xl" onclick="openModal('signup')">Start Free — No Card Needed</button>
+      <button class="btn btn-gold btn-xl" onclick="openModal('premium')">Join Premium · $5/month</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact section" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="section-tag">Contact</div>
+        <h2>Questions? Reach Out.</h2>
+        <p>Whether you have a question about recruiting, want to suggest a school for Riley to review, or just want to share your story — Riley personally reads every message.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-icon">📧</div>
+            <div>
+              <strong>Email Riley</strong><br>
+              <span style="color:var(--text-mid); font-size:0.88rem;">For recruiting questions and feedback</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🏫</div>
+            <div>
+              <strong>Request a School Review</strong><br>
+              <span style="color:var(--text-mid); font-size:0.88rem;">Suggest a school for Riley's visit notes</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">💡</div>
+            <div>
+              <strong>Suggest Content</strong><br>
+              <span style="color:var(--text-mid); font-size:0.88rem;">What do you need that isn't here yet?</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3 style="margin-bottom:24px;">Send a Message</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Sarah">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Johnson">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="sarah@email.com">
+        </div>
+        <div class="form-group">
+          <label>What's this about?</label>
+          <select>
+            <option>Recruiting Question</option>
+            <option>Request a School Review</option>
+            <option>Content Suggestion</option>
+            <option>Technical Support</option>
+            <option>Just Saying Hi 👋</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea class="form-textarea" placeholder="Tell Riley what's on your mind..."></textarea>
+        </div>
+        <button class="btn btn-primary btn-lg" style="width:100%;" onclick="showToast('Message sent! Riley will get back to you soon. 🥍')">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">Lax With <span>Ry</span></div>
+        <p class="footer-desc">Real recruiting advice from an athlete who recently went through the process. From first email to commitment — we've got you.</p>
+        <div class="footer-social">
+          <a class="social-btn" href="#" title="Instagram">📸</a>
+          <a class="social-btn" href="#" title="TikTok">🎵</a>
+          <a class="social-btn" href="#" title="Twitter">🐦</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <div class="footer-links">
+          <a href="#" onclick="scrollTo('dashboard')">Member Dashboard</a>
+          <a href="#" onclick="scrollTo('templates')">Email Templates</a>
+          <a href="#" onclick="scrollTo('resources')">Resource Vault</a>
+          <a href="#" onclick="scrollTo('schools')">School Hub</a>
+          <a href="#" onclick="scrollTo('questionnaires')">Questionnaire Tracker</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <div class="footer-links">
+          <a href="#" onclick="scrollTo('blog')">Blog</a>
+          <a href="#" onclick="scrollTo('roadmap')">Recruiting Roadmap</a>
+          <a href="#" onclick="scrollTo('reviews')">School Reviews</a>
+          <a href="#" onclick="scrollTo('parents')">Parent Portal</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <div class="footer-links">
+          <a href="#" onclick="scrollTo('about')">About Riley</a>
+          <a href="#" onclick="scrollTo('membership')">Pricing</a>
+          <a href="#" onclick="scrollTo('contact')">Contact</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Lax With Ry. All rights reserved.</span>
+      <span style="color: rgba(255,255,255,0.4);">Built by Riley DiStefano · Palm Beach Atlantic University Commit · Class of 2027</span>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- SIGNUP MODAL -->
+<div class="modal-overlay" id="modal-signup">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('signup')">✕</button>
+    <div class="section-tag">Join Free</div>
+    <h2>Start Your Recruiting Journey</h2>
+    <p class="modal-sub">Free account — access Riley's story, the recruiting blog, checklist, and 3 email templates. No credit card needed.</p>
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" placeholder="First name">
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" placeholder="Last name">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="your@email.com">
+    </div>
+    <div class="form-group">
+      <label>Grad Year</label>
+      <select>
+        <option>Class of 2025</option>
+        <option>Class of 2026</option>
+        <option selected>Class of 2027</option>
+        <option>Class of 2028</option>
+        <option>Class of 2029</option>
+        <option>Parent / Guardian</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" placeholder="Create a password">
+    </div>
+    <button class="btn btn-primary btn-lg" style="width:100%; margin-top:8px;" onclick="closeModal('signup'); showToast('Welcome to Lax With Ry! 🥍 Check your email.')">Create Free Account →</button>
+    <div class="modal-divider"><span>or</span></div>
+    <button class="btn btn-gold btn-lg" style="width:100%;" onclick="closeModal('signup'); openModal('premium')">Upgrade to Premium — $5/mo →</button>
+    <p style="text-align:center; font-size:0.82rem; color:var(--text-light); margin-top:16px;">Already have an account? <a href="#" onclick="closeModal('signup'); openModal('login')" style="color:var(--teal); font-weight:600;">Sign in</a></p>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="modal-login">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('login')">✕</button>
+    <div class="section-tag">Welcome Back</div>
+    <h2>Sign In</h2>
+    <p class="modal-sub">Good to see you again. Let's keep making progress.</p>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="your@email.com">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" placeholder="Your password">
+    </div>
+    <button class="btn btn-primary btn-lg" style="width:100%; margin-top:8px;" onclick="closeModal('login'); showToast('Signed in! Welcome back 🥍')">Sign In →</button>
+    <p style="text-align:center; font-size:0.82rem; color:var(--text-light); margin-top:16px;"><a href="#" style="color:var(--teal);">Forgot password?</a></p>
+    <div class="modal-divider"><span>new here?</span></div>
+    <button class="btn btn-outline btn-lg" style="width:100%;" onclick="closeModal('login'); openModal('signup')">Create Free Account</button>
+  </div>
+</div>
+
+<!-- PREMIUM MODAL -->
+<div class="modal-overlay" id="modal-premium">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('premium')">✕</button>
+    <div class="section-tag" style="background: linear-gradient(90deg, var(--teal-pale), #FEF9C3); color: var(--gold);">⭐ Premium</div>
+    <h2>Unlock Everything</h2>
+    <p class="modal-sub">Full access to every email template, tracker, guide, school review, and resource on the platform.</p>
+    <div style="display:flex; gap:12px; margin-bottom:24px;">
+      <div style="flex:1; border: 2px solid var(--teal); border-radius:14px; padding:16px; text-align:center; cursor:pointer;" id="planMonthly" onclick="selectPlan('monthly')">
+        <div style="font-size:0.75rem; font-weight:700; color:var(--text-light); text-transform:uppercase; margin-bottom:4px;">Monthly</div>
+        <div style="font-family:'DM Serif Display',serif; font-size:1.8rem; color:var(--teal);">$5<span style="font-size:0.9rem; font-family:'DM Sans',sans-serif;">/mo</span></div>
+        <div style="font-size:0.75rem; color:var(--text-light);">Cancel anytime</div>
+      </div>
+      <div style="flex:1; border: 1.5px solid var(--border); border-radius:14px; padding:16px; text-align:center; cursor:pointer; position:relative;" id="planAnnual" onclick="selectPlan('annual')">
+        <div style="position:absolute; top:-10px; left:50%; transform:translateX(-50%); background:var(--gold); color:white; padding:2px 12px; border-radius:50px; font-size:0.68rem; font-weight:700; white-space:nowrap;">SAVE 18%</div>
+        <div style="font-size:0.75rem; font-weight:700; color:var(--text-light); text-transform:uppercase; margin-bottom:4px;">Annual</div>
+        <div style="font-family:'DM Serif Display',serif; font-size:1.8rem; color:var(--navy);">$49<span style="font-size:0.9rem; font-family:'DM Sans',sans-serif;">/yr</span></div>
+        <div style="font-size:0.75rem; color:var(--text-light);">$4.08/month</div>
+      </div>
+    </div>
+    <div style="background:var(--off-white); border-radius:12px; padding:16px; margin-bottom:20px;">
+      <div class="plan-feature" style="margin-bottom:8px;"><span class="check">✓</span> Full Email Template Vault (50+ templates)</div>
+      <div class="plan-feature" style="margin-bottom:8px;"><span class="check">✓</span> Recruiting Tracker + Questionnaire Tracker</div>
+      <div class="plan-feature" style="margin-bottom:8px;"><span class="check">✓</span> School Research Hub + Riley's Reviews</div>
+      <div class="plan-feature" style="margin-bottom:8px;"><span class="check">✓</span> Full Resource Vault + Parent Portal</div>
+      <div class="plan-feature"><span class="check">✓</span> Cancel anytime — no commitment</div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" placeholder="First name">
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" placeholder="Last name">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" placeholder="your@email.com">
+    </div>
+    <div class="form-group">
+      <label>Card Number</label>
+      <input type="text" placeholder="4242 4242 4242 4242" maxlength="19">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Expiry</label>
+        <input type="text" placeholder="MM/YY" maxlength="5">
+      </div>
+      <div class="form-group">
+        <label>CVC</label>
+        <input type="text" placeholder="123" maxlength="3">
+      </div>
+    </div>
+    <button class="btn btn-primary btn-lg" style="width:100%;" onclick="closeModal('premium'); showToast('Welcome to Premium! 🥍 You\'re all set.')">Start Premium Membership →</button>
+    <p style="text-align:center; font-size:0.78rem; color:var(--text-light); margin-top:12px;">🔒 Secured by Stripe · Cancel anytime from your account</p>
+  </div>
+</div>
+
+<script>
+// NAV SCROLL
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('nav');
+  const bar = document.getElementById('progressBar');
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  if (scrollTop > 10) nav.classList.add('scrolled'); else nav.classList.remove('scrolled');
+  bar.style.width = (scrollTop / docHeight * 100) + '%';
+});
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function scrollTo(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    const offset = 80;
+    window.scrollTo({ top: el.offsetTop - offset, behavior: 'smooth' });
+  }
+}
+
+// MOBILE MENU
+function toggleMenu() {
+  const menu = document.getElementById('mobileMenu');
+  menu.classList.toggle('open');
+}
+
+// MODAL
+function openModal(name) {
+  document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+  const el = document.getElementById('modal-' + name);
+  if (el) el.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(name) {
+  const el = document.getElementById('modal-' + name);
+  if (el) el.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) {
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  });
+});
+
+// TOAST
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// EMAIL TEMPLATES
+const templates = {
+  initial: {
+    subject: 'Subject: Prospective Student-Athlete — Riley DiStefano | Class of 2027 | Attack',
+    body: `Dear Coach [Last Name],
+
+My name is Riley DiStefano, and I am a Class of 2027 attack/midfielder from Myrtle Beach, South Carolina, attending St. James High School. I am reaching out to express my genuine interest in [University Name] and your lacrosse program.
+
+I play for Myrtle Beach Lightning Lacrosse, where I have [stats/highlights]. I have completed your recruiting questionnaire on your athletics website and would love the opportunity to learn more about your program.
+
+[University Name] stands out to me because of [specific reason — mention something real about the school or program].
+
+I have attached my highlight video and academic profile below. I would love to connect when you have the opportunity. Please let me know if there is anything else you would like from me.
+
+Thank you so much for your time, Coach.
+
+Warmly,
+Riley DiStefano
+Class of 2027 | Attack/Midfielder
+St. James High School | Myrtle Beach, SC
+GPA: [X.XX] | SAT/ACT: [Score]
+📧 [email] | 📱 [phone]
+🎥 Highlight Video: [link]`
+  },
+  tournament: {
+    subject: 'Subject: [Tournament Name] — Riley DiStefano Attending | Class of 2027',
+    body: `Dear Coach [Last Name],
+
+I wanted to reach out to let you know that I will be playing at [Tournament Name] on [dates] in [location] with Myrtle Beach Lightning Lacrosse. 
+
+Here are my schedule details:
+• Team: Myrtle Beach Lightning
+• Jersey #: [Number]
+• Field/Location: [If known]
+• Games: [Times if available]
+
+I would love the opportunity for you to watch me play. I have completed your recruiting questionnaire and remain very interested in [University Name] and your program.
+
+Please let me know if you have any questions or need anything from me.
+
+Looking forward to hopefully seeing you there!
+
+Riley DiStefano
+Class of 2027 | Attack/Midfielder
+📱 [phone] | 🎥 [highlight video link]`
+  },
+  camp: {
+    subject: 'Subject: [Camp Name] Registration — Riley DiStefano | Class of 2027',
+    body: `Dear Coach [Last Name],
+
+My name is Riley DiStefano, a Class of 2027 attack/midfielder from Myrtle Beach, SC. I am writing to let you know that I have registered for [Camp Name] on [date].
+
+I have been following your program closely and [specific thing about the program], which is why I am excited to attend this camp and learn from your staff.
+
+I have also completed the recruiting questionnaire on your athletics website and would love to introduce myself in person at camp.
+
+Thank you for the opportunity — I am looking forward to it!
+
+Riley DiStefano
+Class of 2027 | Attack/Midfielder
+St. James High School | Myrtle Beach, SC
+📧 [email] | 📱 [phone]`
+  },
+  followup: {
+    subject: 'Subject: Following Up — Riley DiStefano | Class of 2027',
+    body: `Dear Coach [Last Name],
+
+I wanted to follow up on my email from [date]. I know you are incredibly busy, and I just wanted to make sure my message came through.
+
+I remain very interested in [University Name] and your lacrosse program. Since my last email, I have [update — new highlight video, tournament results, grades, etc.].
+
+I would love to set up a time to connect by phone or Zoom if that works for your schedule. I can work around whatever is most convenient for you.
+
+Thank you again for your time, Coach. I really appreciate it.
+
+Riley DiStefano
+Class of 2027 | Attack/Midfielder
+St. James High School | Myrtle Beach, SC
+📧 [email] | 📱 [phone] | 🎥 [updated highlight link]`
+  },
+  visit: {
+    subject: 'Subject: Visit Request — Riley DiStefano | Class of 2027',
+    body: `Dear Coach [Last Name],
+
+Thank you so much for taking the time to speak with me about [University Name]. Every conversation leaves me more excited about your program and what you are building.
+
+I would love to schedule an unofficial visit to campus and get to know more about the program, meet the team, and experience the campus environment firsthand.
+
+I am flexible with timing and happy to work around your schedule. Some dates that could work for me include:
+• [Date Option 1]
+• [Date Option 2]
+• [Date Option 3]
+
+Please let me know what works best, or if there is a better process to arrange a visit. I am looking forward to seeing campus in person!
+
+Thank you, Coach.
+
+Riley DiStefano
+Class of 2027 | Attack/Midfielder
+📧 [email] | 📱 [phone]`
+  },
+  thankyou: {
+    subject: 'Subject: Thank You — Visit to [University Name]',
+    body: `Dear Coach [Last Name],
+
+I just wanted to take a moment to thank you for taking the time to host me during my visit to [University Name]. I genuinely enjoyed every part of the experience — from meeting the team to seeing the facilities to getting a feel for campus life.
+
+[Specific thing that stood out from the visit — be genuine and specific here].
+
+My visit only deepened my interest in your program. I truly feel like [University Name] could be a place where I can grow both as an athlete and a student.
+
+Please don't hesitate to reach out if you need anything else from me. I am continuing to work hard and look forward to staying in touch.
+
+Thank you again, Coach. It meant a lot.
+
+Riley DiStefano
+Class of 2027 | Attack/Midfielder
+📧 [email] | 📱 [phone]`
+  }
+};
+
+function showTemplate(type) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('emailSubject').textContent = templates[type].subject;
+  document.getElementById('emailBody').textContent = templates[type].body;
+}
+
+// SCHOOL FILTER
+function filterSchools(filter, btn) {
+  document.querySelectorAll('.school-filter').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.school-card').forEach(card => {
+    if (filter === 'all') {
+      card.style.display = '';
+    } else {
+      const div = card.dataset.div;
+      const state = card.dataset.state;
+      if (div === filter || state === filter) card.style.display = '';
+      else card.style.display = 'none';
+    }
+  });
+}
+
+function saveSchool(el) {
+  if (el.textContent.includes('❤️')) {
+    el.textContent = '🤍 Save School';
+    el.style.color = '';
+    showToast('School removed from saved list');
+  } else {
+    el.textContent = '❤️ Saved!';
+    el.style.color = 'var(--teal)';
+    showToast('School saved to your list! 🏫');
+  }
+}
+
+// PLAN SELECTION
+function selectPlan(plan) {
+  const monthly = document.getElementById('planMonthly');
+  const annual = document.getElementById('planAnnual');
+  if (plan === 'monthly') {
+    monthly.style.border = '2px solid var(--teal)';
+    annual.style.border = '1.5px solid var(--border)';
+  } else {
+    annual.style.border = '2px solid var(--teal)';
+    monthly.style.border = '1.5px solid var(--border)';
+  }
+}
+
+// ANIMATION ON SCROLL
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.style.opacity = '1';
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.feature-card, .resource-card, .blog-card, .school-card, .parent-card').forEach(el => {
+  el.style.opacity = '0.85';
+  el.style.transition = 'opacity 0.5s, transform 0.3s, box-shadow 0.3s, border-color 0.3s';
+  observer.observe(el);
+});
+
+// Close mobile menu on scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('mobileMenu').classList.remove('open');
+});
+</script>
+</body>
+</html>
